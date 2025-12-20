@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
-import Hero from "../components/hero";
+import Hero from "../components/Hero";
 import Benefits from "../components/Benefits";
 import PopularPlans from "../components/PopularPlans";
 import Offers from "../components/Offers";
