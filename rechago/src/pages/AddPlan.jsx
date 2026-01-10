@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-
+import { BASE_URL } from "../config";
 const colors = {
   softBeige: "#F2E6D8",
   warmBeige: "#D9C8B4",
@@ -34,7 +34,7 @@ export default function AddPlan() {
 
   const fetchPlan = async () => {
     try {
-      const res = await fetch(`http://localhost:5000/api/plans/${editId}`, {
+      const res = await fetch(`${BASE_URL}/api/plans/${editId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!res.ok) throw new Error("Failed to fetch plan");
@@ -63,8 +63,8 @@ export default function AddPlan() {
 
     try {
       const url = editId
-        ? `http://localhost:5000/api/plans/${editId}`
-        : "http://localhost:5000/api/plans";
+        ? `${BASE_URL}/plans/${editId}`
+        : `${BASE_URL}/plans`;
 
       const method = editId ? "PUT" : "POST";
 

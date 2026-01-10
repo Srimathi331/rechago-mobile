@@ -5,7 +5,7 @@ import Login from "../pages/Login";
 import Signup from "../pages/Signup";
 import { FaUserCircle, FaChevronDown, FaChevronUp } from "react-icons/fa";
 import axios from "axios";
-
+import { BASE_URL } from "../config";
 export default function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -28,7 +28,7 @@ export default function Navbar() {
   useEffect(() => {
     const fetchMenu = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/menu");
+        const res = await axios.get(`${BASE_URL}/navbar`);
         // Remove Offers link
         const filteredMenu = res.data.filter(item => item.name.toLowerCase() !== "offers");
         setMenuItems(filteredMenu);

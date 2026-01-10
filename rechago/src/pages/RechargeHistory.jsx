@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-
+import { BASE_URL } from "../config";
 export default function RechargeHistory() {
   const navigate = useNavigate();
   const [history, setHistory] = useState([]);
@@ -18,7 +18,7 @@ export default function RechargeHistory() {
         }
 
         const res = await axios.get(
-          "http://localhost:5000/api/recharges/my",
+          `${BASE_URL}/recharges/my`,
           {
             headers: { Authorization: "Bearer " + token },
           }

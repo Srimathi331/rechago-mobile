@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-
+import { BASE_URL } from "../config";
 /* 🌈 GIVEN COLOR PALETTE ONLY */
 const colors = {
   gold: "#F2C438",
@@ -41,7 +41,7 @@ export default function Profile() {
     const fetchUser = async () => {
       try {
         setLoading(true);
-        const res = await axios.get("http://localhost:5000/api/users/me", {
+        const res = await axios.get(`${BASE_URL}/users/me`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
@@ -53,7 +53,7 @@ export default function Profile() {
           email: data.email || "",
           mobile: data.phone || "",
           avatar: data.avatar
-            ? `http://localhost:5000${data.avatar}`
+            ? `${BASE_URL}${data.avatar}`
             : "",
         };
 
@@ -123,7 +123,7 @@ export default function Profile() {
         payload.append("avatar", formData.avatar);
 
       const res = await axios.put(
-        "http://localhost:5000/api/users/me",
+        `${BASE_URL}/users/me`,
         payload,
         {
           headers: {
@@ -137,7 +137,7 @@ export default function Profile() {
         email: res.data.email,
         mobile: res.data.phone,
         avatar: res.data.avatar
-          ? `http://localhost:5000${res.data.avatar}`
+          ? `${BASE_URL}${res.data.avatar}`
           : "",
       };
 
@@ -163,7 +163,7 @@ export default function Profile() {
     try {
       setPasswordLoading(true);
       await axios.put(
-        "http://localhost:5000/api/users/me/password",
+        `${BASE_URL}/users/me/password`,
         passwordData,
         {
           headers: {

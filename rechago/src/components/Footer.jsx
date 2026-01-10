@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { AiFillFacebook, AiFillTwitterCircle, AiFillInstagram } from "react-icons/ai";
 import axios from "axios";
-
+import { BASE_URL } from "../config";
 const colors = {
   softBeige: "#F2E6D8",
   warmBeige: "#D9C8B4",
@@ -22,7 +22,7 @@ export default function Footer() {
   useEffect(() => {
     const fetchFooter = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/footer");
+        const res = await axios.get(`${BASE_URL}/footer`);
         setFooterData(res.data);
       } catch (err) {
         console.error("Failed to fetch footer:", err);

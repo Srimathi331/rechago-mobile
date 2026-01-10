@@ -3,7 +3,7 @@ import axios from "axios";
 import { FaBolt, FaCheckCircle, FaLock, FaHeadset } from "react-icons/fa";
 import { useNavigate, useLocation } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
-
+import { BASE_URL } from "../config";
 export default function Plans() {
   const [plans, setPlans] = useState([]);
   const [activeTab, setActiveTab] = useState("Popular");
@@ -20,7 +20,7 @@ export default function Plans() {
   useEffect(() => {
     const fetchPlans = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/plans"); // backend endpoint
+        const res = await axios.get(`${BASE_URL}/plans`); // backend endpoint
 
         const categorizedPlans = res.data.map((plan) => {
           const priceNum = Number((plan.price || "0").toString().replace(/\D/g, "")) || 0;

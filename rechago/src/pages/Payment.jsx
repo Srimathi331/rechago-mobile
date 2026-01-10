@@ -1,7 +1,7 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import axios from "axios";
-
+import { BASE_URL } from "../config";
 export default function Payment() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -75,7 +75,7 @@ const handlePay = async () => {
       bankUserID: method === "netbanking" ? bankUserID : undefined,
     };
 
-    await axios.post("http://localhost:5000/api/recharges", payload, {
+    await axios.post(`${BASE_URL}/recharges`, payload, {
       headers: { Authorization: "Bearer " + token },
     });
 

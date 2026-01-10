@@ -3,7 +3,7 @@ import axios from "axios";
 import { AiOutlineClockCircle } from "react-icons/ai";   // Fast Recharge
 import { BiShield } from "react-icons/bi";               // Secure Payment
 import { MdSupportAgent } from "react-icons/md";         // 24/7 Support
-
+import { BASE_URL } from "../config";
 // Map icon strings from backend to actual React Icons
 const iconMap = {
   AiOutlineClockCircle: <AiOutlineClockCircle size={50} className="mx-auto mb-4 text-sandBrown" />,
@@ -17,7 +17,7 @@ export default function Benefits() {
   useEffect(() => {
     const fetchBenefits = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/benefits");
+        const res = await axios.get(`${BASE_URL}/benefits`);
         setBenefits(res.data);
       } catch (err) {
         console.error("Failed to fetch benefits:", err);

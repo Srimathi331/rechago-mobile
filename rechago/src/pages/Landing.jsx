@@ -7,14 +7,14 @@ import PopularPlans from "../components/PopularPlans";
 import Offers from "../components/Offers";
 import RechargeOptions from "../components/RechargeOptions";
 import Footer from "../components/Footer";
-
+import { BASE_URL } from "../config";
 export default function Landing() {
   const [popularPlans, setPopularPlans] = useState([]);
   const [loadingPlans, setLoadingPlans] = useState(true);
 
   useEffect(() => {
     axios
-      .get("http://localhost:5000/api/popular-plans")
+      .get(`${BASE_URL}/popular-plans`)
       .then((res) => {
         setPopularPlans(res.data);
         setLoadingPlans(false);

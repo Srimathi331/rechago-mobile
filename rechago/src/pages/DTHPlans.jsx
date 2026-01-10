@@ -1,7 +1,7 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import axios from "axios";
-
+import {BASE_URL} from "../config";
 export default function DTHPlans() {
   const { state } = useLocation();
   const navigate = useNavigate();
@@ -12,7 +12,7 @@ export default function DTHPlans() {
     if (!state?.operatorId) return;
 
     axios
-      .get(`http://localhost:5000/api/dth-plans?operator=${state.operatorId}`)
+      .get(`${BASE_URL}/dth-plans?operator=${state.operatorId}`)
       .then((res) => {
         setPlans(res.data || []);
         setLoading(false);

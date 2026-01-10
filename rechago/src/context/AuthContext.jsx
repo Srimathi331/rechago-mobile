@@ -1,10 +1,10 @@
 import { createContext, useEffect, useState } from "react";
 import axios from "axios";
-
+import { BASE_URL } from "../config";
 export const AuthContext = createContext();
 
 const axiosInstance = axios.create({
-  baseURL: "http://localhost:5000/api/users",
+  baseURL: `${BASE_URL}/users`,
 });
 
 export function AuthProvider({ children }) {
@@ -76,7 +76,7 @@ useEffect(() => {
   const adminLogin = async (email, password) => {
   try {
     const res = await axios.post(
-      "http://localhost:5000/api/admin/login",
+      `${BASE_URL}/admin/login`,
       { email, password }
     );
 

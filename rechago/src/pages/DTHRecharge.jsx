@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-
+import { BASE_URL } from "../config";
 export default function DTHRecharge() {
   const [subscriberId, setSubscriberId] = useState("");
   const [operator, setOperator] = useState(""); // selected operator id
@@ -13,7 +13,7 @@ export default function DTHRecharge() {
   useEffect(() => {
     const fetchOperators = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/operators?type=DTH");
+        const res = await axios.get(`${BASE_URL}/operators?type=DTH`);
         setOperators(res.data || []);
         setLoading(false);
       } catch (err) {
